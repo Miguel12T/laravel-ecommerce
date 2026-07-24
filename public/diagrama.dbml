@@ -1,0 +1,51 @@
+Table categorias {
+  id int [pk, increment]
+  nombre varchar
+  slug varchar [unique]
+  descripcion text
+  created_at timestamp
+  updated_at timestamp
+}
+Table productos {
+  id int [pk, increment]
+  categoria_id int [ref: > categorias.id]
+  nombre varchar(100)
+  codigo varchar(50) [unique]
+  descripcion_corta text
+  descripcion_larga text
+  precio_compra decimal(10, 2)
+  precio_venta decimal(10, 2)
+  stock int
+  created_at timestamp
+  updated_at timestamp
+}
+Table producto_imagenes {
+  id int [pk, increment]
+  producto_id int [ref: > productos.id]
+  imagen varchar(255)
+  created_at timestamp
+  updated_at timestamp
+}
+Table usuarios {
+  id int [pk, increment]
+  nombre varchar(100)
+  email varchar(100) [unique]
+  password varchar(255)
+  created_at timestamp
+  updated_at timestamp
+}
+Table productos_favoritos {
+  id int [pk, increment]
+  usuario_id int [ref: > usuarios.id]
+  producto_id int [ref: > productos.id]
+  created_at timestamp
+  updated_at timestamp
+}
+Table carritos {
+  id int [pk, increment]
+  producto_id int [ref: > productos.id]
+  cantidad int
+  usuario_id int [ref: > usuarios.id]
+  created_at timestamp
+  updated_at timestamp
+}
