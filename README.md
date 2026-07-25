@@ -7,6 +7,11 @@ gestiona el catálogo, los usuarios y los permisos desde un panel aparte.
 Construido con **Laravel 12** y **PHP 8.2**, con control de acceso por roles usando
 `spatie/laravel-permission`.
 
+> **Origen del proyecto.** Partió de un curso de Laravel y fue creciendo con
+> decisiones e implementaciones propias sobre esa base. Lo publico como proyecto de
+> aprendizaje: sirve para mostrar cómo trabajo con Laravel 12, no como producto
+> terminado.
+
 ## Funcionalidades
 
 ### Cara pública
